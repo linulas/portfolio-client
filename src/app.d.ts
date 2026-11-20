@@ -3,13 +3,6 @@
 // and what to do when importing types
 declare namespace App {}
 
-declare namespace svelte.JSX {
-	interface HTMLAttributes<T> {
-		onenter: () => void;
-		onexit: () => void;
-	}
-}
-
 type ValidIcon =
 	| 'c#'
 	| 'devops'
@@ -27,14 +20,7 @@ type ValidIcon =
 	| 'typescript';
 type ValidColor = keyof ColorPalette;
 type ValidIconColor =
-	| 'foreground'
-	| 'cyan'
-	| 'green'
-	| 'orange'
-	| 'pink'
-	| 'purple'
-	| 'red'
-	| 'yellow';
+	'foreground' | 'cyan' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'yellow';
 
 type LinkType = 'internal' | 'external' | 'mail';
 

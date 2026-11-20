@@ -1,21 +1,31 @@
-<script lang="ts" context="module">
+<script lang="ts" module>
 	export type ValidIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 </script>
 
 <script lang="ts">
-	import Loader from '$lib/ui/loading/Ripple.svelte';
+	import Loader from '#lib/ui/loading/Ripple.svelte';
 	import { onMount } from 'svelte';
 
 	// props
-	export let name: ValidIcon;
-	export let color: ValidIconColor = 'foreground';
-	export let clickable = false;
-	export let hoverColor: ValidColor = 'purple';
-	export let size: ValidIconSize = 'lg';
+	interface Props {
+		name: ValidIcon;
+		color?: ValidIconColor;
+		clickable?: boolean;
+		hoverColor?: ValidColor;
+		size?: ValidIconSize;
+	}
+
+	let {
+		name,
+		color = 'foreground',
+		clickable = false,
+		hoverColor = 'purple',
+		size = 'lg'
+	}: Props = $props();
 
 	// state
-	let viewBox: string | undefined = undefined;
-	let Icon: any;
+	let viewBox: string | undefined = $state(undefined);
+	let Icon: any = $state();
 
 	// variables
 	const useColor = () => {
@@ -90,9 +100,9 @@
 			{viewBox}
 		>
 			{#if useColor()}
-				<svelte:component this={Icon} {color} />
+				<Icon {color} />
 			{:else}
-				<svelte:component this={Icon} />
+				<Icon />
 			{/if}
 		</svg>
 	{/if}

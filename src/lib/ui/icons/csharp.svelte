@@ -1,7 +1,11 @@
 <script lang="ts">
-	import { palette } from '$lib/colors';
+	import { palette } from '#lib/colors.ts';
 
-	export let color: ValidIconColor = 'foreground';
+	interface Props {
+		color?: ValidIconColor;
+	}
+
+	let { color = 'foreground' }: Props = $props();
 </script>
 
 <path

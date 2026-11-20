@@ -1,9 +1,14 @@
 <script lang="ts">
-	export let colSize: 'sm' | 'md' | 'lg' = 'md';
+	interface Props {
+		colSize?: 'sm' | 'md' | 'lg';
+		children?: import('svelte').Snippet;
+	}
+
+	let { colSize = 'md', children }: Props = $props();
 </script>
 
 <div class="grid colSize-{colSize}">
-	<slot />
+	{@render children?.()}
 </div>
 
 <style lang="scss">

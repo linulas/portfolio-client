@@ -1,8 +1,13 @@
 <script lang="ts">
-	import Footer from '$lib/ui/Footer.svelte';
-	import Header from '$lib/ui/Header.svelte';
-	import { app, type SectionsInView } from '$lib/store';
-	import viewport from '$lib/viewport';
+	import Footer from '#lib/ui/Footer.svelte';
+	import Header from '#lib/ui/Header.svelte';
+	import { app, type SectionsInView } from '#lib/store.ts';
+	import viewport from '#lib/viewport.ts';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
+
+	let { children }: Props = $props();
 
 	const setInView = (inView: boolean, section: keyof SectionsInView) => {
 		app.set({ ...$app, [section]: inView });
@@ -22,21 +27,21 @@
 	<div
 		id="top"
 		use:viewport
-		on:enter={() => setInView(true, 'top')}
-		on:exit={() => setInView(false, 'top')}
-	/>
+		onenter={() => setInView(true, 'top')}
+		onexit={() => setInView(false, 'top')}
+	></div>
 	<Header />
 	<main>
-		<slot />
+		{@render children?.()}
 	</main>
 	<Footer />
 	<!-- ? Dummy element to set contact active when scolling to absolute bottom of page -->
 	<div
 		id="top"
 		use:viewport
-		on:enter={() => setInView(true, 'contact')}
-		on:exit={() => setInView(false, 'contact')}
-	/>
+		onenter={() => setInView(true, 'contact')}
+		onexit={() => setInView(false, 'contact')}
+	></div>
 </div>
 
 <style lang="scss">

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { app } from '$lib/store';
-	import viewport from '$lib/viewport';
+	import { app } from '#lib/store.ts';
+	import viewport from '#lib/viewport.ts';
 	import Image from './Image.svelte';
 	import SkeletonImage from './loading/SkeletonImage.svelte';
 	import Reference from './Reference.svelte';
@@ -10,13 +10,18 @@
 	import { onMount } from 'svelte';
 
 	// props
-	export let projects: Projects;
+	interface Props {
+		projects: Projects;
+	}
+
+	let { projects }: Props = $props();
 
 	//states
-	let currentObject = 0;
-	let previousObject = 0;
-	let visible: { [key: number]: boolean } = {};
+	let currentObject = $state(0);
+	let previousObject = $state(0);
+	let visible: { [key: number]: boolean } = $state({});
 
+	// svelte-ignore state_referenced_locally
 	projects.items.map((_, i) => {
 		visible[i] = true;
 	});
@@ -47,13 +52,15 @@
 		damping: 0.25
 	};
 	const imageSpring = spring(rightImageSpring, springOptions);
-	const { title, text, items } = projects;
-	const images = items.map((p) => p.image);
-	const projectsTechnique = items.map((p) => p.techniques);
+	let { title, text, items } = $derived(projects);
+	let images = $derived(items.map((p) => p.image));
+	let projectsTechnique = $derived(items.map((p) => p.techniques));
 
 	// reactive
-	$: boxStyle = `box-shadow: ${$imageSpring.shadow}px 1px 10px -1px rgba(0, 0, 0, 1);`;
-	$: imageAnimations = `transform: translate(${$imageSpring.translate}%, 50px) rotateX(${$imageSpring.x}deg) rotateY(${$imageSpring.y}deg);`;
+	let boxStyle = $derived(`box-shadow: ${$imageSpring.shadow}px 1px 10px -1px rgba(0, 0, 0, 1);`);
+	let imageAnimations = $derived(
+		`transform: translate(${$imageSpring.translate}%, 50px) rotateX(${$imageSpring.x}deg) rotateY(${$imageSpring.y}deg);`
+	);
 
 	// functions
 	const setInView = (inView: boolean) => {
@@ -81,9 +88,9 @@
 	});
 </script>
 
-<div id="projects" use:viewport on:enter={() => setInView(true)} on:exit={() => setInView(false)}>
+<div id="projects" use:viewport onenter={() => setInView(true)} onexit={() => setInView(false)}>
 	<div class="intro">
-		<h2 use:viewport on:enter={() => previousObject != 0 && handleImage(0)}>
+		<h2 use:viewport onenter={() => previousObject != 0 && handleImage(0)}>
 			{title}
 		</h2>
 		<p>
@@ -96,7 +103,9 @@
 				<div class={`image_wrapper`} style={boxStyle}>
 					{#key currentObject}
 						<Image name={images[currentObject].name} sizes="50vw">
-							<SkeletonImage slot="fallback" />
+							{#snippet fallback()}
+								<SkeletonImage />
+							{/snippet}
 						</Image>
 					{/key}
 				</div>
@@ -131,8 +140,8 @@
 				<div
 					class="content"
 					use:viewport
-					on:enter={() => handleImage(i)}
-					on:exit={() => {
+					onenter={() => handleImage(i)}
+					onexit={() => {
 						if (i != previousObject) {
 							handleImage(previousObject);
 						}
@@ -141,14 +150,16 @@
 					<h3>
 						{project.title}
 					</h3>
-					<div class={`mobile`} use:viewport on:enter={() => (visible[i] = true)}>
+					<div class={`mobile`} use:viewport onenter={() => (visible[i] = true)}>
 						{#if visible[i]}
 							<div
 								class={`image_wrapper`}
 								in:fly={{ x: textDirection === 'left' ? 500 : -500, duration: 500 }}
 							>
 								<Image name={project.image.name} sizes="100%">
-									<SkeletonImage slot="fallback" />
+									{#snippet fallback()}
+										<SkeletonImage />
+									{/snippet}
 								</Image>
 							</div>
 						{/if}
@@ -176,7 +187,7 @@
 		justify-content: center;
 		align-items: center;
 		flex: 0.6;
-    margin-bottom: 3rem;
+		margin-bottom: 3rem;
 	}
 
 	.intro {

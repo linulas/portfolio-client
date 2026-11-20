@@ -55,7 +55,7 @@ const main = async () => {
 			const slugWithoutImageExt = `${slug.substring(0, slug.indexOf('.'))}`;
 			validSlugs.push(`'${slugWithoutImageExt}'`);
 			const dataPath = path.join(imgDataDir, `${slugWithoutImageExt}.js`);
-			const source = `$lib/images/${slug}`;
+			const source = `#lib/images/${slug}`;
 			const srcsetImportArray = formats.map(
 				(formatsElement) =>
 					`import srcset${formatsElement} from '${source}?w=${

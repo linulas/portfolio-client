@@ -1,9 +1,13 @@
 <script lang="ts">
 	import type { ValidIconSize } from '../icons/Icon.svelte';
-	export let size: ValidIconSize = 'lg';
+	interface Props {
+		size?: ValidIconSize;
+	}
+
+	let { size = 'lg' }: Props = $props();
 </script>
 
 <div class={`lds-ripple size-${size}`}>
-	<div />
-	<div />
+	<div></div>
+	<div></div>
 </div>

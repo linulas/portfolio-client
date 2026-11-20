@@ -1,8 +1,15 @@
+import type { ActionReturn } from 'svelte/action';
+
 let constantObserver: IntersectionObserver;
 let oneTimeObserver: IntersectionObserver;
 
 interface options {
 	unobserveAfterEnter: boolean;
+}
+
+interface attributes {
+	onenter?: (event: CustomEvent) => void;
+	onexit?: (event: CustomEvent) => void;
 }
 
 function ensureIntersectionObserver({ unobserveAfterEnter }: options) {
@@ -29,7 +36,10 @@ function ensureIntersectionObserver({ unobserveAfterEnter }: options) {
 	}
 }
 
-export default function viewport(element: Element, opts: options = { unobserveAfterEnter: false }) {
+export default function viewport(
+	element: Element,
+	opts: options = { unobserveAfterEnter: false }
+): ActionReturn<options, attributes> {
 	ensureIntersectionObserver(opts);
 
 	if (opts.unobserveAfterEnter) {

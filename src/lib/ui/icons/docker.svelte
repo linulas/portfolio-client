@@ -1,6 +1,10 @@
 <script lang="ts">
-	import { palette } from '$lib/colors';
-	export let color: ValidColor = 'green';
+	import { palette } from '#lib/colors.ts';
+	interface Props {
+		color?: ValidColor;
+	}
+
+	let { color = 'green' }: Props = $props();
 </script>
 
 <path

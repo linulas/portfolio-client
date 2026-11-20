@@ -1,15 +1,27 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	export let name: ValidImage = 'dataportal';
-	export let box = false;
-	export let sizes = '';
-	export let small = false;
-	export let alt = '';
-	let img: any;
+	interface Props {
+		name?: ValidImage;
+		box?: boolean;
+		sizes?: string;
+		small?: boolean;
+		alt?: string;
+		fallback?: import('svelte').Snippet;
+	}
+
+	let {
+		name = 'dataportal',
+		box = false,
+		sizes = '',
+		small = false,
+		alt = '',
+		fallback
+	}: Props = $props();
+	let img: any = $state();
 
 	onMount(async () => {
-		img = (await import(`$lib/__generated__/img/${name}.js`)).default;
+		img = (await import(`#lib/__generated__/img/${name}.js`)).default;
 	});
 </script>
 
@@ -28,7 +40,7 @@
 {/if}
 
 {#if !img}
-	<slot name="fallback" class={box ? 'box' : ''} />
+	{@render fallback?.()}
 {/if}
 
 <style lang="scss">

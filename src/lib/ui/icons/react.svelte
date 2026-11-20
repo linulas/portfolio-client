@@ -1,7 +1,11 @@
 <script lang="ts">
-	import { palette } from '$lib/colors';
+	import { palette } from '#lib/colors.ts';
 
-	export let color: ValidColor;
+	interface Props {
+		color: ValidColor;
+	}
+
+	let { color }: Props = $props();
 </script>
 
 <g transform="matrix(.05696 0 0 .05696 .647744 2.43826)" fill="none" fill-rule="evenodd">

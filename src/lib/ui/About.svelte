@@ -1,16 +1,20 @@
 <script lang="ts">
-	import { app } from '$lib/store';
+	import { app } from '#lib/store.ts';
 	import Grid from './Grid.svelte';
-	import viewport from '$lib/viewport';
+	import viewport from '#lib/viewport.ts';
 	import Icon from './icons/Icon.svelte';
 	import { fly } from 'svelte/transition';
 	import { onMount } from 'svelte';
 
-	export let about: About;
+	interface Props {
+		about: About;
+	}
 
-	let visible = true;
+	let { about }: Props = $props();
 
-	const { title, text, skills } = about;
+	let visible = $state(true);
+
+	let { title, text, skills } = $derived(about);
 	const setInView = (inView: boolean) => {
 		app.set({ ...$app, about: inView });
 	};
@@ -20,12 +24,12 @@
 		if (grid) {
 			grid.style.minHeight = `${grid?.clientHeight || 715}px`;
 		}
-    visible = false;
-    grid && (grid.style.opacity = "1");
+		visible = false;
+		grid && (grid.style.opacity = '1');
 	});
 </script>
 
-<div id="about" use:viewport on:enter={() => setInView(true)} on:exit={() => setInView(false)}>
+<div id="about" use:viewport onenter={() => setInView(true)} onexit={() => setInView(false)}>
 	<div>
 		<h2>
 			{title}
@@ -37,7 +41,7 @@
 		<p class="skills--intro">
 			{skills.text}
 		</p>
-		<div id="grid_wrapper" use:viewport on:enter={() => (visible = true)}>
+		<div id="grid_wrapper" use:viewport onenter={() => (visible = true)}>
 			<Grid>
 				{#each skills.items as skill, i}
 					{#if visible}
@@ -73,7 +77,7 @@
 	.skills {
 		#grid_wrapper {
 			height: 100%;
-      opacity: 0;
+			opacity: 0;
 		}
 		> p {
 			margin-bottom: 3rem;

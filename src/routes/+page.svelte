@@ -1,24 +1,30 @@
 <script lang="ts">
-	import About from '$lib/ui/About.svelte';
-	import Projects from '$lib/ui/Projects.svelte';
-	import Contact from '$lib/ui/Contact.svelte';
-	import ButtonLink from '$lib/ui/button/ButtonLink.svelte';
-	import Image from '$lib/ui/Image.svelte';
-	import portrait from '$lib/__generated__/img/portrait';
-	import banner from '$lib/__generated__/img/banner';
+	import About from '#lib/ui/About.svelte';
+	import Projects from '#lib/ui/Projects.svelte';
+	import Contact from '#lib/ui/Contact.svelte';
+	import ButtonLink from '#lib/ui/button/ButtonLink.svelte';
+	import Image from '#lib/ui/Image.svelte';
+	import portrait from '#lib/__generated__/img/portrait.js';
+	import banner from '#lib/__generated__/img/banner.js';
 	import { onMount } from 'svelte';
 
 	import type { PageData } from './$types';
 
-	export let data: PageData;
-	const { about, projects, contact } = data;
+	interface Props {
+		data: PageData;
+	}
 
-	let mounted = false;
+	let { data }: Props = $props();
+	let { about, projects, contact } = $derived(data);
 
-	$: bannerStyle = mounted
-		? `background-image: url(${banner.large})`
-		: `background-image: url(${banner.placeholder});` +
-		  ' background-position: center; background-repeat: no-repeat; background-size: cover;';
+	let mounted = $state(false);
+
+	let bannerStyle = $derived(
+		mounted
+			? `background-image: url(${banner.large})`
+			: `background-image: url(${banner.placeholder});` +
+					' background-position: center; background-repeat: no-repeat; background-size: cover;'
+	);
 
 	onMount(() => {
 		mounted = true;
@@ -36,7 +42,9 @@
 		</div>
 		<div class="linus">
 			<Image name="portrait" sizes="384px" small box>
-				<img slot="fallback" class="fallback" sizes="192px" src={portrait.placeholder} alt="" />
+				{#snippet fallback()}
+					<img class="fallback" sizes="192px" src={portrait.placeholder} alt="" />
+				{/snippet}
 			</Image>
 		</div>
 	</div>

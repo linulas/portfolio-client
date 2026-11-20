@@ -1,11 +1,15 @@
 <script lang="ts">
 	import Image from './Image.svelte';
 	import Reference from './Reference.svelte';
-	import avatar from '$lib/__generated__/img/avatar';
+	import avatar from '#lib/__generated__/img/avatar.js';
 
-	export let contact: Contact;
+	interface Props {
+		contact: Contact;
+	}
 
-	const { title, text, reference } = contact;
+	let { contact }: Props = $props();
+
+	let { title, text, reference } = $derived(contact);
 </script>
 
 <div id="contact">
@@ -19,7 +23,9 @@
 		</div>
 		<div class="image_wrapper">
 			<Image name="avatar" small>
-				<img slot="fallback" class="fallback" sizes="384px" src={avatar.placeholder} alt="" />
+				{#snippet fallback()}
+					<img class="fallback" sizes="384px" src={avatar.placeholder} alt="" />
+				{/snippet}
 			</Image>
 		</div>
 	</div>

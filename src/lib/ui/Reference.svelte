@@ -1,5 +1,5 @@
 <script lang="ts">
-	import viewport from '$lib/viewport';
+	import viewport from '#lib/viewport.ts';
 	import Icon from './icons/Icon.svelte';
 	import { fly } from 'svelte/transition';
 
@@ -13,15 +13,19 @@
 	}
 
 	// props
-	export let reference: Reference;
-	export let options: ReferenceOptions = {};
+	interface Props {
+		reference: Reference;
+		options?: ReferenceOptions;
+	}
+
+	let { reference, options = {} }: Props = $props();
 
 	// states
-	let itemHasBeenInView = false;
+	let itemHasBeenInView = $state(false);
 
 	// variables
-	const { links, text } = reference;
-	const { mobile, desktop } = options;
+	let { links, text } = $derived(reference);
+	let { mobile, desktop } = $derived(options);
 
 	// methods
 	const handleClick = (link: string) => {
@@ -37,16 +41,16 @@
 	{#if text}
 		<p>{text}</p>
 	{/if}
-	<div class="wrapper" use:viewport={{ unobserveAfterEnter: true }} on:enter={() => handleEnter()}>
+	<div class="wrapper" use:viewport={{ unobserveAfterEnter: true }} onenter={() => handleEnter()}>
 		{#each links as link, i}
 			<div>
 				{#if itemHasBeenInView}
-					<!-- svelte-ignore a11y-click-events-have-key-events -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<div
 						class="link"
 						class:mobile_light={mobile?.light}
 						class:desktop_light={desktop?.light}
-						on:click={() => handleClick(link.href)}
+						onclick={() => handleClick(link.href)}
 						in:fly={{ x: -1000, duration: i * 500 }}
 					>
 						<a href={link.href}>{link.text || link.href}</a>

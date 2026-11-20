@@ -4,15 +4,18 @@ A bare bones, simple, portfolio website, powered by [`create-svelte`](https://gi
 
 ## 🧑‍💻 Developing
 
+The project requires Node 26 (see [.nvmrc](./.nvmrc)) and [pnpm](https://pnpm.io/installation). The pnpm version is pinned in the `packageManager` field of [package.json](./package.json).
+
 Clone the project and install dependencies:
 
 ```shell
 git clone https://github.com/linulas/portfolio-client.git
 cd portfolio-client
-yarn install
+nvm use
+pnpm install
 ```
 
-Create a .env file in the project root and add the following:
+Create a .env file in the project root and add the following (the variables are declared in [src/env.ts](./src/env.ts)):
 
 ```shell
 # Required
@@ -28,23 +31,23 @@ You can use the content from [this example gist](https://gist.githubusercontent.
 Start the development server:
 
 ```shell
-yarn dev
+pnpm dev
 
 # or start the server and open the app in a new browser tab
-yarn dev -- --open
+pnpm dev --open
 ```
 
 Optimize images by adding them to the [{project_root}/lib/images](./lib/images) directory and run the script:
 
 ```sell
-yarn generate:images
+pnpm generate:images
 ```
 
 The corresponding image(s) should then be accessible through the [image component](./lib/ui/Image.svelte):
 
 ```svelte
 <script lang="ts">
-	import Image from '$lib/Image.svelte';
+	import Image from '#lib/ui/Image.svelte';
 </script>
 
 <Image name="my_newly_generated_image" />
@@ -55,10 +58,10 @@ The corresponding image(s) should then be accessible through the [image componen
 To create a production version of your app:
 
 ```shell
-yarn build
+pnpm build
 ```
 
-You can preview the production build with `yarn preview`.
+You can preview the production build with `pnpm preview`.
 
 > To deploy your app, you may need to install a different [adapter](https://kit.svelte.dev/docs/adapters) for your target environment, I use [Netlify](https://github.com/sveltejs/kit/tree/master/packages/adapter-netlify).
 

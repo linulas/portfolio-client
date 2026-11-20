@@ -1,13 +1,13 @@
 <script lang="ts">
 	// imports
 	import Icon from './icons/Icon.svelte';
-	import { app, type SectionsInView } from '$lib/store';
+	import { app, type SectionsInView } from '#lib/store.ts';
 
 	// variables
-	let y = 0;
+	let y = $state(0);
 	let previous = 0;
 	let breakpoint = 0;
-	let sticky = false;
+	let sticky = $state(false);
 	let up = false;
 
 	// functions
@@ -36,7 +36,7 @@
 		previous = y;
 	};
 
-	$: isActive = (section: keyof SectionsInView) => {
+	const isActive = (section: keyof SectionsInView) => {
 		const { top, about, projects, contact } = $app;
 		switch (section) {
 			case 'top':
@@ -84,7 +84,7 @@
 	</div>
 </header>
 
-<svelte:window bind:scrollY={y} on:scroll={handleScroll} />
+<svelte:window bind:scrollY={y} onscroll={handleScroll} />
 
 <style lang="scss">
 	header {

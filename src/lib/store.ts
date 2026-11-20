@@ -5,15 +5,15 @@ export interface SectionsInView {
 	about: boolean;
 	projects: boolean;
 	contact: boolean;
-  scrollDirection: ScrollDirection;
+	scrollDirection: ScrollDirection;
 }
 
-type ScrollDirection = "up" | "down";
+type ScrollDirection = 'up' | 'down';
 
 export const app = writable<SectionsInView>({
 	top: false,
 	about: false,
 	projects: false,
 	contact: false,
-  scrollDirection: "down"
+	scrollDirection: 'down'
 });

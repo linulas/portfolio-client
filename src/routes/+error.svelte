@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { PUBLIC_SUPPORT_EMAIL } from '$env/static/public';
-	import { page } from '$app/stores';
+	import { PUBLIC_SUPPORT_EMAIL } from '$app/env/public';
+	import { page } from '$app/state';
 
-	const isRootPath = $page.url.pathname === '/';
+	const isRootPath = page.url.pathname === '/';
 </script>
 
 <div class="container">
-	{#if $page.status >= 500}
+	{#if page.status >= 500}
 		<h1>Oh no 😔</h1>
 		<p>Well, this wasn't supposed to happen.</p>
 	{:else}
-		<h1>{$page.status}</h1>
-		<p>{$page.error?.message}</p>
+		<h1>{page.status}</h1>
+		<p>{page.error?.message}</p>
 	{/if}
 	{#if PUBLIC_SUPPORT_EMAIL && isRootPath}
 		<p>
